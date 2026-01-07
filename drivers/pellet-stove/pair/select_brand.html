@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: transparent;
+    }
+    .brand-list {
+      max-height: 400px;
+      overflow-y: auto;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+    }
+    .brand-item {
+      padding: 14px 16px;
+      cursor: pointer;
+      border-bottom: 1px solid #f0f0f0;
+      transition: background-color 0.15s;
+    }
+    .brand-item:last-child {
+      border-bottom: none;
+    }
+    .brand-item:hover {
+      background-color: #f5f5f5;
+    }
+    .brand-item.selected {
+      background-color: #e3f2fd;
+    }
+    .button-container {
+      margin-top: 20px;
+      text-align: right;
+    }
+    button {
+      background-color: #1976d2;
+      color: white;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 4px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background-color 0.15s;
+    }
+    button:hover {
+      background-color: #1565c0;
+    }
+    button:disabled {
+      background-color: #bdbdbd;
+      cursor: not-allowed;
+    }
+    .search-container {
+      margin-bottom: 12px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+    .search-input:focus {
+      outline: none;
+      border-color: #1976d2;
+    }
+  </style>
+</head>
+<body>
+  <div class="search-container">
+    <input type="text" class="search-input" id="searchInput" placeholder="Zoek merk...">
+  </div>
+  <div class="brand-list" id="brandList"></div>
+  <div class="button-container">
+    <button id="nextButton" disabled>Volgende</button>
+  </div>
+
+  <script type="text/javascript">
+    let selectedBrand = null;
+    let brands = [];
+
+    function renderBrands(filter = '') {
+      const list = document.getElementById('brandList');
+      list.innerHTML = '';
+
+      const filteredBrands = brands.filter(brand =>
+        brand.name.toLowerCase().includes(filter.toLowerCase())
+      );
+
+      filteredBrands.forEach(brand => {
+        const item = document.createElement('div');
+        item.className = 'brand-item' + (selectedBrand === brand.id ? ' selected' : '');
+        item.textContent = brand.name;
+        item.onclick = () => selectBrand(brand.id);
+        list.appendChild(item);
+      });
+    }
+
+    function selectBrand(brandId) {
+      selectedBrand = brandId;
+      document.getElementById('nextButton').disabled = false;
+      renderBrands(document.getElementById('searchInput').value);
+    }
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      renderBrands(e.target.value);
+    });
+
+    document.getElementById('nextButton').addEventListener('click', () => {
+      if (selectedBrand) {
+        Homey.emit('brand_selected', selectedBrand);
+        Homey.showView('login');
+      }
+    });
+
+    // Get brands from driver
+    Homey.emit('get_brands', null, (err, result) => {
+      if (err) {
+        Homey.alert(err);
+        return;
+      }
+      brands = result;
+      renderBrands();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "id": "com.aguaiot.pelletstove",
+  "version": "1.0.0",
+  "compatibility": ">=12.4.0",
+  "sdk": 3,
+  "platforms": ["local"],
+  "brandColor": "#FF6B35",
+  "name": {
+    "en": "Agua IOT Pellet Stoves",
+    "nl": "Agua IOT Pelletkachels"
+  },
+  "description": {
+    "en": "Control pellet stoves via Agua IOT. Supports 30+ brands including Jolly Mec, Klover, Ravelli, MCZ, Piazzetta, Extraflame, and many more.",
+    "nl": "Bestuur pelletkachels via Agua IOT. Ondersteunt 30+ merken waaronder Jolly Mec, Klover, Ravelli, MCZ, Piazzetta, Extraflame, en nog veel meer."
+  },
+  "category": ["climate"],
+  "permissions": [],
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "Gerrit Scherpenzeel",
+    "email": "gerrit@scherpenzeel.de"
+  }
+}
